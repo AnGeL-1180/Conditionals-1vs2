@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, viewport-fit=cover">
+  <title>First vs Second Conditional • English Trainer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9e9f0 0%, #e8dff5 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .trainer-wrapper {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* main card */
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      background: #ffffff;
+      border-radius: 40px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.08), 0 10px 20px rgba(100, 70, 140, 0.15);
+      padding: 28px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    /* gradient header */
+    .header {
+      background: linear-gradient(135deg, #6c4c9c, #4a7aa4);
+      border-radius: 28px;
+      padding: 20px 18px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 12px 22px rgba(80, 60, 130, 0.25);
+    }
+
+    .header h1 {
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .timer-box {
+      margin-top: 8px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.18);
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 40px;
+      backdrop-filter: blur(10px);
+      letter-spacing: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* rules quick view */
+    .rules-grid {
+      background: #f6f1fc;
+      border-radius: 24px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: #2e2e3a;
+      border: 1px solid #ded5ee;
+    }
+
+    .rule-col {
+      flex: 1 1 220px;
+    }
+
+    .rule-col strong {
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 6px;
+      color: #3d2f5c;
+    }
+
+    .rule-col p {
+      margin: 4px 0;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      background: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      color: #1e1e2a;
+    }
+
+    /* task area */
+    .task-panel {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 20px 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #6b4e8a;
+      letter-spacing: 0.4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sentence-box {
+      font-size: 1.5rem;
+      font-weight: 550;
+      line-height: 1.4;
+      padding: 12px 12px;
+      background: #faf7fe;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border: 1px solid #e8def8;
+      word-break: break-word;
+    }
+
+    .sentence-text {
+      flex: 1;
+      font-size: clamp(1.2rem, 5vw, 1.6rem);
+      font-weight: 500;
+      color: #1b1b2c;
+      letter-spacing: -0.2px;
+    }
+
+    .listen-btn {
+      background: #eae1f9;
+      border: none;
+      border-radius: 50%;
+      width: 52px;
+      height: 52px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: #f1ebfe;
+      box-shadow: 0 4px 10px rgba(98, 72, 155, 0.2);
+      transition: all 0.2s;
+      color: #392b5a;
+      flex-shrink: 0;
+      border: 1px solid #d6c7f0;
+    }
+
+    .listen-btn:active {
+      transform: scale(0.94);
+      background: #dacaf7;
+    }
+
+    .options {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .option-btn {
+      flex: 1 1 180px;
+      background: #f3f0fa;
+      border: 3px solid transparent;
+      border-radius: 26px;
+      padding: 16px 12px;
+      font-size: 1.2rem;
+      font-weight: 550;
+      color: #2e253f;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #f9f6ff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+      text-align: center;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+    }
+
+    .option-btn.selected {
+      border: 3px solid #b392e0;
+      background: #ede4ff;
+      box-shadow: 0 0 0 4px rgba(179, 146, 224, 0.35);
+    }
+
+    .option-btn.correct-highlight {
+      border: 3px solid #2b7a4b;
+      background: #daf1e4;
+    }
+
+    .option-btn.wrong-highlight {
+      border: 3px solid #c44545;
+      background: #ffe3e3;
+    }
+
+    .feedback {
+      font-size: 1rem;
+      background: #f4f0fd;
+      border-radius: 18px;
+      padding: 12px 16px;
+      color: #2d2b3a;
+      border-left: 6px solid #9179c9;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      background: white;
+      border: 2px solid #cbb9e8;
+      border-radius: 30px;
+      padding: 14px 24px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #3e3257;
+      background: #ffffff;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      flex: 1;
+      justify-content: center;
+      min-width: 100px;
+    }
+
+    .primary-btn:active {
+      background: #f0e9fc;
+      border-color: #7f5bb0;
+    }
+
+    .result-screen {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #322b4a;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px 16px 24px;
+      }
+      .option-btn {
+        font-size: 1.1rem;
+        padding: 14px 10px;
+        min-height: 58px;
+      }
+      .sentence-text {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="trainer-wrapper">
+  <div class="card" id="appCard">
+    <div class="header">
+      <h1>First vs Second Conditional</h1>
+      <div class="timer-box" id="timerDisplay">05:00</div>
+    </div>
+
+    <!-- краткое правило -->
+    <div class="rules-grid">
+      <div class="rule-col">
+        <strong>❶ First Conditional</strong>
+        <p>(+) If + Present Simple, will/might/could + V1</p>
+        <p>(−) If + Present Simple, won't/might not + V1</p>
+        <p>(?) If + Present Simple, will + subject + V1?</p>
+      </div>
+      <div class="rule-col">
+        <strong>❷ Second Conditional</strong>
+        <p>(+) If + Past Simple, would/could/might + V1</p>
+        <p>(−) If + Past Simple, wouldn't/couldn't + V1</p>
+        <p>(?) If + Past Simple, would + subject + V1?</p>
+      </div>
+    </div>
+
+    <!-- динамическая часть -->
+    <div id="dynamicContent" class="task-panel"></div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- ЗАДАНИЯ ----------
+    const questions = [
+      {
+        id: 1,
+        sentence: "If I ___ a friend, I ___ hello.",
+        correct: "see / will say",
+        alt: "saw / would say",
+        explanation: "First Conditional — real future situation, will for certainty."
+      },
+      {
+        id: 2,
+        sentence: "If I ___ a superpower, I ___ fly.",
+        correct: "had / would",
+        alt: "have / will",
+        explanation: "Second Conditional — unreal situation, would."
+      },
+      {
+        id: 3,
+        sentence: "If she ___ hard, she ___ pass the exam.",
+        correct: "studies / might",
+        alt: "studied / would",
+        explanation: "First Conditional — might shows less certainty."
+      },
+      {
+        id: 4,
+        sentence: "If I ___ you, I ___ apologise.",
+        correct: "were / would",
+        alt: "am / will",
+        explanation: "Second Conditional — unreal advice, «if I were you»."
+      },
+      {
+        id: 5,
+        sentence: "If it ___ tomorrow, we ___ cancel the picnic.",
+        correct: "rains / will",
+        alt: "rained / would",
+        explanation: "First Conditional — real future condition."
+      },
+      {
+        id: 6,
+        sentence: "If I ___ in New York, I ___ Central Park every day.",
+        correct: "lived / would visit",
+        alt: "live / will visit",
+        explanation: "Second Conditional — imaginary situation."
+      },
+      {
+        id: 7,
+        sentence: "If you ___ hurry, you ___ miss the bus.",
+        correct: "don't / will",
+        alt: "didn't / would",
+        explanation: "First Conditional — real warning."
+      },
+      {
+        id: 8,
+        sentence: "If I ___ speak any language, I ___ choose Japanese.",
+        correct: "could / would",
+        alt: "can / will",
+        explanation: "Second Conditional — unreal wish, could for ability."
+      },
+      {
+        id: 9,
+        sentence: "If the weather ___ good, we ___ go to the beach.",
+        correct: "is / might",
+        alt: "was / would",
+        explanation: "First Conditional — real possibility, might."
+      },
+      {
+        id: 10,
+        sentence: "If I ___ a million dollars, I ___ around the world.",
+        correct: "had / would travel",
+        alt: "have / will travel",
+        explanation: "Second Conditional — unreal dream."
+      }
+    ];
+
+    // ---------- СОСТОЯНИЕ ----------
+    const TOTAL_TIME = 300; // 5 минут в секундах
+    let timeLeft = TOTAL_TIME;
+    let timerInterval = null;
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // ключ: question.id, значение: выбранный вариант (строка)
+    let optionOrderMap = {}; // для каждого вопроса храним [optionA, optionB] в случайном порядке
+    let selectedOption = null; // текущий выбранный вариант (строка)
+    let answerLocked = false; // после проверки блокируем смену
+    let quizFinished = false;
+
+    // DOM элементы
+    const dynamicEl = document.getElementById('dynamicContent');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    // ---------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function finishQuiz(reason = 'complete') {
+      if (quizFinished) return;
+      stopTimer();
+      quizFinished = true;
+      answerLocked = true;
+
+      // подсчёт правильных ответов
+      let correctCount = 0;
+      shuffledQuestions.forEach(q => {
+        const userAns = userAnswers[q.id];
+        if (userAns === q.correct) correctCount++;
+      });
+
+      const total = shuffledQuestions.length;
+      const usedTime = TOTAL_TIME - timeLeft;
+      const timeStr = formatTime(usedTime);
+
+      dynamicEl.innerHTML = `
+        <div class="result-screen">
+          <p>✨ Your result ✨</p>
+          <p style="font-size:2.4rem; margin:10px 0;">${correctCount} / ${total}</p>
+          <p style="font-size:1.2rem;">Time spent: ${timeStr}</p>
+          <p style="font-size:0.95rem; color:#4a3b68; margin-top:12px;">${reason === 'timeout' ? '⏰ Time is up!' : 'Great job!'}</p>
+          <button class="primary-btn" id="restartButton" style="margin-top:18px;">↺ Restart</button>
+        </div>
+      `;
+      document.getElementById('restartButton')?.addEventListener('click', () => {
+        resetAndStart();
+      });
+    }
+
+    function goToNextQuestion() {
+      if (quizFinished) return;
+      if (currentIndex < shuffledQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion(currentIndex);
+      } else {
+        // последний вопрос – показываем результат
+        finishQuiz('complete');
+      }
+    }
+
+    function goToPreviousQuestion() {
+      if (quizFinished) return;
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion(currentIndex);
+      }
+    }
+
+    // Проверка ответа
+    function checkAnswer(question, selected) {
+      if (answerLocked || quizFinished) return;
+      const isCorrect = (selected === question.correct);
+      // сохраняем ответ
+      userAnswers[question.id] = selected;
+      answerLocked = true;
+
+      // перерисовываем с подсветкой
+      renderQuestionWithFeedback(question, selected, isCorrect);
+    }
+
+    // Отрисовка с обратной связью
+    function renderQuestionWithFeedback(question, selected, isCorrect) {
+      const options = optionOrderMap[question.id] || [question.correct, question.alt];
+      const feedbackClass = isCorrect ? 'correct-highlight' : 'wrong-highlight';
+      
+      let html = `
+        <div class="progress-text">
+          <span>${currentIndex + 1} / ${shuffledQuestions.length}</span>
+          <span>🔹 Conditional</span>
+        </div>
+        <div class="sentence-box">
+          <span class="sentence-text">${question.sentence}</span>
+          <button class="listen-btn" id="listenBtn" aria-label="Listen">🔊</button>
+        </div>
+        <div class="options" id="optionsContainer">
+      `;
+
+      options.forEach(opt => {
+        let btnClass = 'option-btn';
+        if (opt === selected) {
+          btnClass += ` ${feedbackClass}`;
+        } else if (opt === question.correct && selected !== question.correct) {
+          // показываем правильный вариант зелёным, если выбрали неверно
+          btnClass += ' correct-highlight';
+        }
+        html += `<button class="${btnClass}" disabled>${opt}</button>`;
+      });
+
+      html += `</div>
+        <div class="feedback">
+          ${isCorrect ? '✅ Correct! ' : '❌ Not quite. '} ${question.explanation}
+        </div>
+        <div class="nav-buttons">
+          <button class="primary-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ Previous</button>
+          <button class="primary-btn" id="nextBtn">${currentIndex === shuffledQuestions.length - 1 ? 'Show Result' : 'Next ▶'}</button>
+        </div>
+      `;
+
+      dynamicEl.innerHTML = html;
+      attachNavListeners();
+      attachListenButton(question);
+    }
+
+    // Обычный рендер вопроса (без проверки)
+    function renderQuestion(index) {
+      if (quizFinished) return;
+      const question = shuffledQuestions[index];
+      if (!question) return;
+
+      // Убедимся, что порядок опций сохранён
+      if (!optionOrderMap[question.id]) {
+        optionOrderMap[question.id] = shuffleArray([question.correct, question.alt]);
+      }
+      const options = optionOrderMap[question.id];
+      const alreadyAnswered = userAnswers.hasOwnProperty(question.id);
+      const savedAnswer = userAnswers[question.id];
+      
+      if (alreadyAnswered) {
+        // если уже отвечали, показываем с фидбеком
+        const isCorrect = (savedAnswer === question.correct);
+        answerLocked = true; // блокируем
+        renderQuestionWithFeedback(question, savedAnswer, isCorrect);
+        return;
+      }
+
+      // иначе свежий вопрос
+      answerLocked = false;
+      selectedOption = null;
+
+      let html = `
+        <div class="progress-text">
+          <span>${index + 1} / ${shuffledQuestions.length}</span>
+          <span>🔹 Conditional</span>
+        </div>
+        <div class="sentence-box">
+          <span class="sentence-text">${question.sentence}</span>
+          <button class="listen-btn" id="listenBtn" aria-label="Listen">🔊</button>
+        </div>
+        <div class="options" id="optionsContainer">
+      `;
+
+      options.forEach(opt => {
+        html += `<button class="option-btn" data-option="${opt}">${opt}</button>`;
+      });
+
+      html += `</div>
+        <div class="nav-buttons">
+          <button class="primary-btn" id="prevBtn" ${index === 0 ? 'disabled' : ''}>◀ Previous</button>
+          <button class="primary-btn" id="checkBtn">✔ Check</button>
+          <button class="primary-btn" id="nextBtn" disabled>Next ▶</button>
+        </div>
+      `;
+
+      dynamicEl.innerHTML = html;
+
+      // обработчики опций
+      const optionButtons = document.querySelectorAll('.option-btn[data-option]');
+      optionButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          if (answerLocked || quizFinished) return;
+          const val = btn.getAttribute('data-option');
+          // убираем выделение со всех
+          optionButtons.forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedOption = val;
+          // активируем check
+          document.getElementById('checkBtn').disabled = false;
+        });
+      });
+
+      const checkBtn = document.getElementById('checkBtn');
+      checkBtn.disabled = true;
+      checkBtn.addEventListener('click', () => {
+        if (answerLocked || quizFinished || !selectedOption) return;
+        checkAnswer(question, selectedOption);
+      });
+
+      attachNavListeners();
+      attachListenButton(question);
+    }
+
+    function attachNavListeners() {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      if (prevBtn) {
+        prevBtn.replaceWith(prevBtn.cloneNode(true));
+        const newPrev = document.getElementById('prevBtn');
+        newPrev?.addEventListener('click', goToPreviousQuestion);
+      }
+      if (nextBtn) {
+        nextBtn.replaceWith(nextBtn.cloneNode(true));
+        const newNext = document.getElementById('nextBtn');
+        newNext?.addEventListener('click', () => {
+          if (quizFinished) return;
+          if (currentIndex === shuffledQuestions.length - 1) {
+            finishQuiz('complete');
+          } else {
+            goToNextQuestion();
+          }
+        });
+      }
+    }
+
+    function attachListenButton(question) {
+      const listenBtn = document.getElementById('listenBtn');
+      if (!listenBtn) return;
+      listenBtn.addEventListener('click', () => {
+        // строим полное предложение с правильными ответами
+        const correctAns = question.correct;
+        const sentenceWithAnswers = question.sentence.replace('___', correctAns.split(' / ')[0]).replace('___', correctAns.split(' / ')[1]);
+        speakText(sentenceWithAnswers);
+      });
+    }
+
+    function speakText(text) {
+      if (!window.speechSynthesis) {
+        alert('Speech synthesis not supported in your browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerDisplay.textContent = formatTime(timeLeft);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = formatTime(timeLeft);
+        if (timeLeft <= 0) {
+          stopTimer();
+          if (!quizFinished) {
+            finishQuiz('timeout');
+          }
+        }
+      }, 1000);
+    }
+
+    function resetAndStart() {
+      stopTimer();
+      // сброс
+      timeLeft = TOTAL_TIME;
+      quizFinished = false;
+      answerLocked = false;
+      userAnswers = {};
+      optionOrderMap = {};
+      selectedOption = null;
+      
+      // перемешиваем вопросы
+      shuffledQuestions = shuffleArray([...questions]);
+      // для каждого вопроса заранее генерируем случайный порядок опций
+      shuffledQuestions.forEach(q => {
+        optionOrderMap[q.id] = shuffleArray([q.correct, q.alt]);
+      });
+      
+      currentIndex = 0;
+      timerDisplay.textContent = formatTime(timeLeft);
+      renderQuestion(0);
+      startTimer();
+    }
+
+    // Keyboard navigation
+    function handleKeyboard(e) {
+      if (quizFinished) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToPreviousQuestion();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (currentIndex === shuffledQuestions.length - 1) {
+          finishQuiz('complete');
+        } else {
+          goToNextQuestion();
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyboard);
+
+    // Инициализация
+    resetAndStart();
+
+    // Очистка при уходе (не обязательно, но хорошо)
+    window.addEventListener('beforeunload', () => {
+      stopTimer();
+      window.speechSynthesis?.cancel();
+    });
+  })();
+</script>
+</body>
+</html>
+```
